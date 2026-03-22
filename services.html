@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="description"
+    content="Explore the comprehensive medical services offered at Destiny Healthcare Center — cardiology, eye care, paediatrics, laboratory and more.">
+  <title>Our Services — Destiny Healthcare Center</title>
+
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/font-awesome.min.css">
+  <link rel="stylesheet" href="css/animate.css">
+  <link rel="stylesheet" href="css/tooplate-style.css">
+  <style>
+    /* Service card animation glitch fix */
+    .service-full-card {
+      -webkit-transform: translateZ(0);
+      transform: translateZ(0);
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+    }
+
+    .service-full-card:hover {
+      -webkit-transform: translateY(-4px) translateZ(0);
+      transform: translateY(-4px) translateZ(0);
+    }
+
+    /* Services grid equal height */
+    #services-grid .col-md-6 {
+      display: flex;
+    }
+
+    #services-grid .service-full-card {
+      width: 100%;
+    }
+
+    @media (max-width: 991px) {
+      #services-grid .col-md-6 {
+        display: block;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- PRELOADER -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-inner">
+      <div class="preloader-logo">Destiny <span>Healthcare</span></div>
+      <div class="preloader-spinner"></div>
+      <div class="preloader-text">Loading</div>
+      <div class="preloader-progress">
+        <div class="preloader-progress-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP BAR -->
+  <div id="topbar">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-8 col-sm-8">
+          <div class="topbar-left">
+            <span><i class="fa fa-phone"></i> 0548255554 / 0598261222</span>
+            <span><i class="fa fa-clock-o"></i> Mon–Fri: 8:00 AM – 7:30 PM</span>
+            <span><i class="fa fa-map-marker"></i> Ashanti Region, Ghana</span>
+          </div>
+        </div>
+        <div class="col-md-4 col-sm-4">
+          <div class="topbar-right">
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i
+                class="fa fa-facebook"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fa fa-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa fa-instagram"></i></a>
+            <a href="mailto:info@destinyhealthcare.com" aria-label="Email"><i class="fa fa-envelope-o"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="container">
+      <div class="navbar navbar-default">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#main-nav">
+            <span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
+          </button>
+          <a href="index.html" class="navbar-brand">
+            <span class="logo-icon"><i class="fa fa-heartbeat"></i></span>
+            Destiny&nbsp;<span style="color:#a5c422">Healthcare</span>
+          </a>
+        </div>
+        <div class="collapse navbar-collapse" id="main-nav">
+          <ul class="nav navbar-nav navbar-right">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li class="active"><a href="services.html">Services</a></li>
+            <li><a href="doctors.html">Doctors</a></li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <h1 class="wow fadeInUp" data-wow-delay="0.2s">Our Services</h1>
+      <nav class="breadcrumb wow fadeInUp" data-wow-delay="0.3s">
+        <li><a href="index.html">Home</a></li>
+        <li class="breadcrumb-sep"><i class="fa fa-angle-right"></i></li>
+        <li class="active">Services</li>
+      </nav>
+    </div>
+  </section>
+
+
+  <!-- SERVICES LIST -->
+  <section id="services-full" class="section-pad">
+    <div class="container">
+      <div class="section-heading center wow fadeInUp" data-wow-delay="0.2s">
+        <div class="badge-label">What We Offer</div>
+        <h2>Comprehensive <span style="color:#a5c422">Medical Services</span></h2>
+        <p class="lead" style="max-width:600px; margin:0 auto">We provide a full range of medical services using the
+          latest technology and delivered by experienced specialists.</p>
+      </div>
+
+      <div class="row" id="services-grid">
+
+        <div class="col-md-6">
+          <div class="service-full-card wow fadeInUp" data-wow-delay="0.2s">
+            <div class="sf-icon"><i class="fa fa-heartbeat"></i></div>
+            <div>
+              <h4>Cardiology</h4>
+              <p>Our cardiology department offers comprehensive evaluation and management of heart and vascular
+                conditions.</p>
+              <ul class="service-features-list">
+                <li><i class="fa fa-check"></i> ECG & Echocardiography</li>
+                <li><i class="fa fa-check"></i> Hypertension Management</li>
+                <li><i class="fa fa-check"></i> Heart Failure Treatment</li>
+                <li><i class="fa fa-check"></i> Cardiac Rehabilitation</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="service-full-card wow fadeInUp" data-wow-delay="0.3s">
+            <div class="sf-icon"><i class="fa fa-eye"></i></div>
+            <div>
+              <h4>Eye Care (Ophthalmology)</h4>
+              <p>Full-spectrum eye care from routine vision checks to complex surgical procedures.</p>
+              <ul class="service-features-list">
+                <li><i class="fa fa-check"></i> Cataract Surgery</li>
+                <li><i class="fa fa-check"></i> Glaucoma Management</li>
+                <li><i class="fa fa-check"></i> Diabetic Eye Screening</li>
+                <li><i class="fa fa-check"></i> Prescription Eye Wear</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="service-full-card wow fadeInUp" data-wow-delay="0.6s">
+            <div class="sf-icon"><i class="fa fa-flask"></i></div>
+            <div>
+              <h4>Laboratory Services</h4>
+              <p>State-of-the-art diagnostic laboratory with fast, accurate results for over 200 tests.</p>
+              <ul class="service-features-list">
+                <li><i class="fa fa-check"></i> Blood & Urine Analysis</li>
+                <li><i class="fa fa-check"></i> Microbiology & Culture</li>
+                <li><i class="fa fa-check"></i> Hormonal Profiles</li>
+                <li><i class="fa fa-check"></i> HIV, Hepatitis & STI Screening</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+         <div class="col-md-6">
+          <div class="service-full-card wow fadeInUp" data-wow-delay="0.3s">
+            <div class="sf-icon"><i class="fa fa-eye"></i></div>
+            <div>
+              <h4>Sales Of Optical Accessories</h4>
+              <p>Full-spectrum eye equipment for eye care procedures.</p>
+              <ul class="service-features-list">
+                <li><i class="fa fa-check"></i> Cataract Surgery</li>
+                <li><i class="fa fa-check"></i> Glaucoma Management</li>
+                <li><i class="fa fa-check"></i> Diabetic Eye Screening</li>
+                <li><i class="fa fa-check"></i> Prescription Eye Wear</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="service-full-card wow fadeInUp" data-wow-delay="0.2s">
+            <div class="sf-icon"><i class="fa fa-stethoscope"></i></div>
+            <div>
+              <h4>General Medicine</h4>
+              <p>Comprehensive primary care for adults covering acute illnesses, chronic disease and preventive health.
+              </p>
+              <ul class="service-features-list">
+                <li><i class="fa fa-check"></i> Malaria & Typhoid Treatment</li>
+                <li><i class="fa fa-check"></i> Diabetes Management</li>
+                <li><i class="fa fa-check"></i> Respiratory Conditions</li>
+                <li><i class="fa fa-check"></i> Executive Health Screening</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="service-full-card wow fadeInUp" data-wow-delay="0.3s">
+            <div class="sf-icon"><i class="fa fa-certificate"></i></div>
+            <div>
+              <h4>Radiology & Imaging</h4>
+              <p>Advanced imaging services to support accurate diagnosis across all departments.</p>
+              <ul class="service-features-list">
+                <li><i class="fa fa-check"></i> Ultrasound Scanning</li>
+                <li><i class="fa fa-check"></i> X-Ray Services</li>
+                <li><i class="fa fa-check"></i> Doppler Studies</li>
+                <li><i class="fa fa-check"></i> Obstetric Scanning</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- INSURANCE SECTION -->
+  <section id="insurance-section" class="section-pad">
+    <div class="container">
+      <div class="section-heading center wow fadeInUp" data-wow-delay="0.2s">
+        <div class="badge-label">Covered by Insurance</div>
+        <h2>Private Health <span style="color:#a5c422">Insurance Accepted</span></h2>
+        <p class="lead" style="max-width:680px; margin:0 auto">We welcome patients covered by private health insurance
+          and corporate medical schemes. Your insurer pays directly — you focus on getting better.</p>
+      </div>
+
+      <div class="row">
+        <div class="col-md-3 col-sm-6">
+          <div class="insurance-card wow fadeInUp" data-wow-delay="0.2s">
+            <div class="ins-icon"><i class="fa fa-file-text-o"></i></div>
+            <h5>Direct Billing</h5>
+            <p>We bill your insurer directly. No out-of-pocket payments for covered services.</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="insurance-card wow fadeInUp" data-wow-delay="0.3s">
+            <div class="ins-icon"><i class="fa fa-shield"></i></div>
+            <h5>Full Coverage Support</h5>
+            <p>Consultations, tests, imaging, surgery and specialist referrals all covered.</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="insurance-card wow fadeInUp" data-wow-delay="0.4s">
+            <div class="ins-icon"><i class="fa fa-users"></i></div>
+            <h5>Corporate Schemes</h5>
+            <p>We partner with employers and companies offering group health schemes.</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="insurance-card wow fadeInUp" data-wow-delay="0.5s">
+            <div class="ins-icon"><i class="fa fa-clock-o"></i></div>
+            <h5>Fast Pre-Auth</h5>
+            <p>Our insurance desk handles pre-authorisation quickly — no delays to your treatment.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:40px">
+        <div class="col-md-6">
+          <h3 style="color:#0b1220; margin-bottom:16px; font-size:1.3em">Accepted Insurance & Schemes</h3>
+          <p style="margin-bottom:20px">We accept all major private health insurance providers in Ghana.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px">
+            <span class="insurer-badge"><i class="fa fa-check-circle"></i> NHIS</span>
+            <span class="insurer-badge"><i class="fa fa-check-circle"></i> Enterprise Health</span>
+            <span class="insurer-badge"><i class="fa fa-check-circle"></i> GLICO Healthcare</span>
+            <span class="insurer-badge"><i class="fa fa-check-circle"></i> SIC Life</span>
+            <span class="insurer-badge"><i class="fa fa-check-circle"></i> AXA Mansard</span>
+            <span class="insurer-badge"><i class="fa fa-check-circle"></i> Hollard Insurance</span>
+            <span class="insurer-badge"><i class="fa fa-check-circle"></i> Prudential Life</span>
+            <span class="insurer-badge"><i class="fa fa-check-circle"></i> Corporate Plans</span>
+          </div>
+        </div>
+        <div class="col-md-6" style="margin-top:10px">
+          <h3 style="color:#0b1220; margin-bottom:16px; font-size:1.3em">How to Use Your Insurance</h3>
+          <div class="insurance-steps">
+            <div class="insurance-step">
+              <div class="step-num">1</div>
+              <div class="step-text">
+                <h6>Bring Your Insurance Card</h6>
+                <p>Present your valid insurance card at reception on arrival.</p>
+              </div>
+            </div>
+            <div class="insurance-step">
+              <div class="step-num">2</div>
+              <div class="step-text">
+                <h6>Verification & Pre-Auth</h6>
+                <p>Our team verifies coverage and handles pre-authorisation.</p>
+              </div>
+            </div>
+            <div class="insurance-step">
+              <div class="step-num">3</div>
+              <div class="step-text">
+                <h6>Receive Treatment</h6>
+                <p>Get all covered treatments without delay.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="insurance-cta-box wow fadeInUp" data-wow-delay="0.3s">
+        <h3>Not Sure If You Are Covered?</h3>
+        <p>Contact our insurance helpdesk — we verify your coverage free before your visit.</p>
+        <a href="contact.html" class="btn-primary-custom">Verify My Coverage</a>
+        <a href="tel:+233548255554" class="btn-outline-custom"
+          style="border-color:rgba(255,255,255,.4); color:#fff">Call: 0548255554</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- WHY CHOOSE US -->
+  <section class="section-pad bg-light">
+    <div class="container">
+      <div class="section-heading center wow fadeInUp" data-wow-delay="0.2s">
+        <div class="badge-label">Our Commitment</div>
+        <h2>Excellence in Every <span style="color:#a5c422">Service</span></h2>
+      </div>
+      <div class="row">
+        <div class="col-md-4 col-sm-6">
+          <div class="why-card wow fadeInUp" data-wow-delay="0.2s">
+            <div class="why-icon"><i class="fa fa-certificate"></i></div>
+            <div class="why-text">
+              <h5>Accredited Quality</h5>
+              <p>All services meet Ministry of Health standards.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 col-sm-6">
+          <div class="why-card wow fadeInUp" data-wow-delay="0.3s">
+            <div class="why-icon"><i class="fa fa-clock-o"></i></div>
+            <div class="why-text">
+              <h5>Quick Turnaround</h5>
+              <p>Most lab results available same day.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 col-sm-12">
+          <div class="why-card wow fadeInUp" data-wow-delay="0.4s">
+            <div class="why-icon"><i class="fa fa-money"></i></div>
+            <div class="why-text">
+              <h5>Affordable Care</h5>
+              <p>We accept NHIS and offer flexible payment options.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CTA -->
+  <section id="cta-banner">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-8 wow fadeInLeft" data-wow-delay="0.3s">
+          <h2>Unsure Which Service You Need?</h2>
+          <p>Our experienced doctors are here to guide you. Walk in or call us and we'll help you get the right care.
+          </p>
+          <a href="contact.html" class="cta-btn">Contact Us</a>
+          <span class="cta-phone"><i class="fa fa-phone"></i> 0548255554 / 0598261222</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-3 col-sm-6">
+          <div class="footer-widget footer-about">
+            <span class="footer-logo">Destiny <span>Healthcare</span></span>
+            <p>Committed to delivering high-quality medical care with compassion, professionalism and integrity since
+              2012.</p>
+            <div class="footer-social-links">
+              <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i
+                  class="fa fa-facebook"></i></a>
+              <a href="#" aria-label="Twitter"><i class="fa fa-twitter"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fa fa-instagram"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fa fa-linkedin"></i></a>
+            </div>
+            <div class="newsletter-section" style="margin-top: 20px;">
+              <h6 style="color: white; font-weight: 600; margin-bottom: 10px;">Subscribe to Our Newsletter</h6>
+              <p style="font-size: 12px; color: rgba(255,255,255,0.6); margin-bottom: 12px;">Get health tips and updates
+              </p>
+              <form class="newsletter-form" onsubmit="return subscribeNewsletter(event)">
+                <input type="email" placeholder="Your email" required aria-label="Email for newsletter">
+                <button type="submit"><i class="fa fa-paper-plane"></i></button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="footer-widget">
+            <h5 class="footer-widget-title">Quick Links</h5>
+            <ul class="footer-links">
+              <li><a href="index.html"><i class="fa fa-angle-right"></i> Home</a></li>
+              <li><a href="about.html"><i class="fa fa-angle-right"></i> About Us</a></li>
+              <li><a href="services.html"><i class="fa fa-angle-right"></i> Our Services</a></li>
+              <li><a href="doctors.html"><i class="fa fa-angle-right"></i> Our Doctors</a></li>
+              <li><a href="news.html"><i class="fa fa-angle-right"></i> News & Updates</a></li>
+              <li><a href="contact.html"><i class="fa fa-angle-right"></i> Contact Us</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="footer-widget">
+            <h5 class="footer-widget-title">Contact Info</h5>
+            <div class="footer-contact-item"><i class="fa fa-map-marker"></i>
+              <p>Ashanti Region, Ghana</p>
+            </div>
+            <div class="footer-contact-item"><i class="fa fa-phone"></i>
+              <div><a href="tel:+233548255554">0548255554</a><br><a href="tel:+233598261222">0598261222</a></div>
+            </div>
+            <div class="footer-contact-item"><i class="fa fa-envelope-o"></i><a
+                href="mailto:info@destinyhealthcare.com">info@destinyhealthcare.com</a></div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="footer-widget">
+            <h5 class="footer-widget-title">Opening Hours</h5>
+            <ul class="footer-hours">
+              <li>Monday – Friday <span>08:00 – 19:30</span></li>
+              <li>Saturday <span>08:00 – 19:30</span></li>
+              <li>Sunday <span>Emergency Only</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="row">
+          <div class="col-md-6 col-sm-12">
+            <p>Copyright &copy; 2026 Destiny Healthcare Center. All rights reserved.</p>
+          </div>
+          <div class="col-md-6 col-sm-12 text-right">
+            <p><a href="about.html">About</a> &nbsp;|&nbsp; <a href="services.html">Services</a> &nbsp;|&nbsp; <a
+                href="contact.html">Contact</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa fa-angle-up"></i></a>
+
+  <script src="js/jquery.js"></script>
+  <script src="js/bootstrap.min.js"></script>
+  <script src="js/wow.min.js"></script>
+  <script>
+    $(document).ready(function () {
+      setTimeout(function () { $('#preloader').fadeOut(600); }, 800);
+      new WOW().init();
+      $(window).scroll(function () {
+        if ($(this).scrollTop() > 200) { $('#backToTop').addClass('visible'); }
+        else { $('#backToTop').removeClass('visible'); }
+      });
+      $('#backToTop').on('click', function (e) { e.preventDefault(); $('html,body').animate({ scrollTop: 0 }, 600); });
+    });
+  </script>
+</body>
+
+</html>

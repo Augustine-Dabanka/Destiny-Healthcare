@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="description"
+    content="Read the latest news, health tips and medical updates from Destiny Healthcare Center.">
+  <title>News & Updates — Destiny Healthcare Center</title>
+
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/font-awesome.min.css">
+  <link rel="stylesheet" href="css/animate.css">
+  <link rel="stylesheet" href="css/tooplate-style.css">
+  <style>
+    /* Enhanced News Page Styles */
+    :root {
+      --primary-color: #a5c422;
+      --secondary-color: #0b1220;
+      --accent-color: #e74c3c;
+      --text-muted: #777;
+      --border-radius: 12px;
+      --transition: all 0.3s ease;
+    }
+
+    /* Hero Section */
+    .news-hero {
+      background: linear-gradient(135deg, var(--secondary-color) 0%, #1a2744 100%);
+      padding: 80px 0 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .news-hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(165,196,34,0.15) 0%, transparent 70%);
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    .news-hero::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -10%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(165,196,34,0.1) 0%, transparent 70%);
+      animation: pulse 5s ease-in-out infinite reverse;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.2); opacity: 0.8; }
+    }
+
+    .news-hero h1 {
+      color: #fff;
+      font-size: 42px;
+      font-weight: 700;
+      margin-bottom: 15px;
+      position: relative;
+    }
+
+    .news-hero .breadcrumb {
+      background: transparent;
+      padding: 0;
+    }
+
+    .news-hero .breadcrumb a,
+    .news-hero .breadcrumb li {
+      color: rgba(255,255,255,0.7);
+      font-size: 15px;
+    }
+
+    .news-hero .breadcrumb .active {
+      color: #fff;
+    }
+
+    .news-hero .breadcrumb-sep {
+      margin: 0 10px;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* Filter Tabs */
+    .news-filter-section {
+      background: #fff;
+      padding: 25px 0;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+      position: sticky;
+      top: 70px;
+      z-index: 100;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .filter-tab {
+      padding: 10px 22px;
+      border: 2px solid #eee;
+      border-radius: 50px;
+      background: #fff;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 14px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-tab:hover {
+      border-color: var(--primary-color);
+      color: var(--primary-color);
+    }
+
+    .filter-tab.active {
+      background: var(--primary-color);
+      border-color: var(--primary-color);
+      color: #fff;
+    }
+
+    /* Search Box */
+    .search-container {
+      position: relative;
+      max-width: 400px;
+      margin: 0 auto 30px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 14px 50px 14px 22px;
+      border: 2px solid #eee;
+      border-radius: 50px;
+      font-size: 15px;
+      transition: var(--transition);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 4px 15px rgba(165,196,34,0.15);
+    }
+
+    .search-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--primary-color);
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      color: #fff;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .search-btn:hover {
+      background: #8faa1c;
+    }
+
+    /* News Grid */
+    .news-grid-section {
+      padding: 50px 0;
+      background: #f8f9fa;
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 30px;
+    }
+
+    /* Enhanced News Card */
+    .news-card {
+      background: #fff;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      transition: var(--transition);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .news-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+    }
+
+    .news-card-image {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+    }
+
+    .news-card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+
+    .news-card:hover .news-card-image img {
+      transform: scale(1.1);
+    }
+
+    .news-card-category {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: var(--primary-color);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .news-card-date {
+      position: absolute;
+      bottom: 15px;
+      right: 15px;
+      background: rgba(255,255,255,0.95);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--secondary-color);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .news-card-body {
+      padding: 25px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .news-card-meta {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: #999;
+    }
+
+    .news-card-meta i {
+      color: var(--primary-color);
+      margin-right: 5px;
+    }
+
+    .news-card-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--secondary-color);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .news-card-title a {
+      color: inherit;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .news-card-title a:hover {
+      color: var(--primary-color);
+    }
+
+    .news-card-excerpt {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    .news-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 15px;
+      border-top: 1px solid #f0f0f0;
+    }
+
+    .news-card-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .news-card-author img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .news-card-author span {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .read-more-link {
+      color: var(--primary-color);
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: var(--transition);
+    }
+
+    .read-more-link:hover {
+      color: #8faa1c;
+      gap: 10px;
+    }
+
+    /* Load More */
+    .load-more-container {
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    .load-more-btn {
+      background: var(--primary-color);
+      color: #fff;
+      border: none;
+      padding: 14px 40px;
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .load-more-btn:hover {
+      background: #8faa1c;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(165,196,34,0.3);
+    }
+
+    .load-more-btn i {
+      transition: var(--transition);
+    }
+
+    .load-more-btn:hover i {
+      transform: rotate(180deg);
+    }
+
+    /* Featured News */
+    .featured-news {
+      position: relative;
+      margin-bottom: 40px;
+    }
+
+    .featured-badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: linear-gradient(135deg, #e74c3c, #c0392b);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      z-index: 10;
+    }
+
+    /* Newsletter Banner */
+    .newsletter-banner {
+      background: linear-gradient(135deg, var(--secondary-color) 0%, #1a2744 100%);
+      padding: 60px 0;
+      margin-top: 50px;
+      border-radius: var(--border-radius);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .newsletter-banner::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 300px;
+      height: 100%;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="80" cy="50" r="40" fill="rgba(255,255,255,0.03)"/></svg>') no-repeat;
+    }
+
+    .newsletter-banner h3 {
+      color: #fff;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .newsletter-banner p {
+      color: rgba(255,255,255,0.7);
+      font-size: 15px;
+      margin-bottom: 25px;
+    }
+
+    .newsletter-form-enhanced {
+      display: flex;
+      gap: 15px;
+      max-width: 500px;
+    }
+
+    .newsletter-form-enhanced input {
+      flex: 1;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 50px;
+      font-size: 15px;
+    }
+
+    .newsletter-form-enhanced button {
+      background: var(--primary-color);
+      color: #fff;
+      border: none;
+      padding: 14px 30px;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .newsletter-form-enhanced button:hover {
+      background: #8faa1c;
+    }
+
+    /* Stats Section */
+    .news-stats {
+      display: flex;
+      justify-content: center;
+      gap: 50px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--primary-color);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    /* Animations */
+    .news-card {
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUpCustom 0.6s ease forwards;
+    }
+
+    @keyframes fadeInUpCustom {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .news-card:nth-child(1) { animation-delay: 0.1s; }
+    .news-card:nth-child(2) { animation-delay: 0.2s; }
+    .news-card:nth-child(3) { animation-delay: 0.3s; }
+    .news-card:nth-child(4) { animation-delay: 0.4s; }
+    .news-card:nth-child(5) { animation-delay: 0.5s; }
+    .news-card:nth-child(6) { animation-delay: 0.6s; }
+
+    /* Responsive */
+    @media (max-width: 991px) {
+      .news-hero {
+        padding: 60px 0 40px;
+      }
+
+      .news-hero h1 {
+        font-size: 32px;
+      }
+
+      .news-grid {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      }
+    }
+
+    @media (max-width: 767px) {
+      .news-hero h1 {
+        font-size: 28px;
+      }
+
+      .filter-tabs {
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 10px;
+        flex-wrap: nowrap;
+      }
+
+      .filter-tab {
+        white-space: nowrap;
+        padding: 8px 16px;
+        font-size: 13px;
+      }
+
+      .news-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .news-card-image {
+        height: 200px;
+      }
+
+      .newsletter-form-enhanced {
+        flex-direction: column;
+      }
+
+      .newsletter-banner h3 {
+        font-size: 22px;
+      }
+
+      .news-stats {
+        gap: 30px;
+      }
+
+      .stat-number {
+        font-size: 32px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .news-hero {
+        padding: 50px 0 30px;
+      }
+
+      .news-hero h1 {
+        font-size: 24px;
+      }
+
+      .news-card-body {
+        padding: 20px;
+      }
+
+      .news-card-meta {
+        flex-direction: column;
+        gap: 5px;
+      }
+    }
+
+    /* Hidden class for filtering */
+    .news-card.hidden {
+      display: none;
+    }
+
+    /* No results message */
+    .no-results {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-muted);
+    }
+
+    .no-results i {
+      font-size: 60px;
+      color: #ddd;
+      margin-bottom: 20px;
+    }
+
+    .no-results h4 {
+      color: var(--secondary-color);
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- PRELOADER -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-inner">
+      <div class="preloader-logo">Destiny <span>Healthcare</span></div>
+      <div class="preloader-spinner"></div>
+      <div class="preloader-text">Loading your health content</div>
+      <div class="preloader-progress">
+        <div class="preloader-progress-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP BAR -->
+  <div id="topbar">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-8 col-sm-8">
+          <div class="topbar-left">
+            <span><i class="fa fa-phone"></i> 0548255554 / 0598261222</span>
+            <span><i class="fa fa-clock-o"></i> Mon–Fri: 8:00 AM – 7:30 PM</span>
+            <span><i class="fa fa-map-marker"></i> Ashanti Region, Ghana</span>
+          </div>
+        </div>
+        <div class="col-md-4 col-sm-4">
+          <div class="topbar-right">
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i
+                class="fa fa-facebook"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fa fa-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa fa-instagram"></i></a>
+            <a href="mailto:info@destinyhealthcare.com" aria-label="Email"><i class="fa fa-envelope-o"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="container">
+      <div class="navbar navbar-default">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#main-nav">
+            <span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
+          </button>
+          <a href="index.html" class="navbar-brand">
+            <span class="logo-icon"><i class="fa fa-heartbeat"></i></span>
+            Destiny&nbsp;<span style="color:#a5c422">Healthcare</span>
+          </a>
+        </div>
+        <div class="collapse navbar-collapse" id="main-nav">
+          <ul class="nav navbar-nav navbar-right">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="doctors.html">Doctors</a></li>
+            <li class="active"><a href="news.html">News</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="news-hero">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-8 col-sm-10">
+          <h1 class="wow fadeInUp" data-wow-delay="0.2s">Health News & Updates</h1>
+          <nav class="breadcrumb wow fadeInUp" data-wow-delay="0.3s">
+            <li><a href="index.html">Home</a></li>
+            <li class="breadcrumb-sep"><i class="fa fa-angle-right"></i></li>
+            <li class="active">News</li>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="news-stats wow fadeInUp" data-wow-delay="0.3s">
+    <div class="stat-item">
+      <div class="stat-number">50+</div>
+      <div class="stat-label">Health Articles</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">12</div>
+      <div class="stat-label">Expert Doctors</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">10K+</div>
+      <div class="stat-label">Happy Readers</div>
+    </div>
+  </div>
+
+  <!-- FILTER & SEARCH SECTION -->
+  <div class="news-filter-section">
+    <div class="container">
+      <!-- Search -->
+      <div class="search-container wow fadeInUp" data-wow-delay="0.2s">
+        <input type="text" class="search-input" id="newsSearch" placeholder="Search health articles, tips & updates...">
+        <button class="search-btn"><i class="fa fa-search"></i></button>
+      </div>
+      
+      <!-- Filter Tabs -->
+      <div class="filter-tabs wow fadeInUp" data-wow-delay="0.3s">
+        <button class="filter-tab active" data-filter="all">All Posts</button>
+        <button class="filter-tab" data-filter="technology">Technology</button>
+        <button class="filter-tab" data-filter="health">Health & Wellness</button>
+        <button class="filter-tab" data-filter="research">Research</button>
+        <button class="filter-tab" data-filter="community">Community</button>
+        <button class="filter-tab" data-filter="policy">Policy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEWS GRID -->
+  <section class="news-grid-section">
+    <div class="container">
+      <div class="news-grid" id="newsGrid">
+        
+        <!-- Featured Card -->
+        <div class="news-card featured-news" data-category="technology">
+          <div class="news-card-image">
+            <span class="featured-badge"><i class="fa fa-star"></i> Featured</span>
+            <img src="images/news-image1.jpg" alt="Medical Technology">
+            <span class="news-card-date"><i class="fa fa-calendar"></i> Mar 08, 2025</span>
+          </div>
+          <div class="news-card-body">
+            <div class="news-card-meta">
+              <span><i class="fa fa-user"></i> Dr. Evans Adeti</span>
+              <span><i class="fa fa-eye"></i> 2.5K views</span>
+            </div>
+            <h3 class="news-card-title"><a href="news-detail.html">Revolutionary Medical Technology Transforming Patient Care</a></h3>
+            <p class="news-card-excerpt">Discover how cutting-edge diagnostic equipment is revolutionizing healthcare delivery at Destiny Healthcare Center.</p>
+            <div class="news-card-footer">
+              <div class="news-card-author">
+                <img src="images/Evans.png" alt="Doctor">
+                <span>Dr. Evans Adeti</span>
+              </div>
+              <a href="news-detail.html" class="read-more-link">Read More <i class="fa fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="news-card" data-category="health">
+          <div class="news-card-image">
+            <span class="news-card-category">Wellness</span>
+            <img src="images/news-image2.jpg" alt="New Healing Process">
+            <span class="news-card-date"><i class="fa fa-calendar"></i> Feb 20, 2025</span>
+          </div>
+          <div class="news-card-body">
+            <div class="news-card-meta">
+              <span><i class="fa fa-user"></i> Dr. Emmanuel Boateng</span>
+              <span><i class="fa fa-eye"></i> 1.8K views</span>
+            </div>
+            <h3 class="news-card-title"><a href="news-detail.html">Breakthrough in Patient Recovery Protocols</a></h3>
+            <p class="news-card-excerpt">Our innovative approach combining nutrition, physiotherapy, and mental health shows remarkable results.</p>
+            <div class="news-card-footer">
+              <div class="news-card-author">
+                <img src="images/Evans.png" alt="Doctor">
+                <span>Dr. Emmanuel Boateng</span>
+              </div>
+              <a href="news-detail.html" class="read-more-link">Read More <i class="fa fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="news-card" data-category="research">
+          <div class="news-card-image">
+            <span class="news-card-category">Research</span>
+            <img src="images/news-image3.jpg" alt="Annual Medical Research">
+            <span class="news-card-date"><i class="fa fa-calendar"></i> Jan 27, 2025</span>
+          </div>
+          <div class="news-card-body">
+            <div class="news-card-meta">
+              <span><i class="fa fa-user"></i> Dr. Nsiah Boakye</span>
+              <span><i class="fa fa-eye"></i> 1.2K views</span>
+            </div>
+            <h3 class="news-card-title"><a href="news-detail.html">Annual Cardiology Research Review Highlights</a></h3>
+            <p class="news-card-excerpt">Major breakthroughs in early heart disease detection and non-invasive treatment methods.</p>
+            <div class="news-card-footer">
+              <div class="news-card-author">
+                <img src="images/Evans.png" alt="Doctor">
+                <span>Dr. Nsiah Boakye</span>
+              </div>
+              <a href="news-detail.html" class="read-more-link">Read More <i class="fa fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="news-card" data-category="community">
+          <div class="news-card-image">
+            <span class="news-card-category">Community</span>
+            <img src="images/news-image1.jpg" alt="Child Health Workshop">
+            <span class="news-card-date"><i class="fa fa-calendar"></i> Dec 12, 2024</span>
+          </div>
+          <div class="news-card-body">
+            <div class="news-card-meta">
+              <span><i class="fa fa-user"></i> Dr. Akua Mensah</span>
+              <span><i class="fa fa-eye"></i> 980 views</span>
+            </div>
+            <h3 class="news-card-title"><a href="news-detail.html">Child Health Workshop Engages Over 200 Parents</a></h3>
+            <p class="news-card-excerpt">Free workshop covered immunisation schedules, nutrition, and early detection of developmental issues.</p>
+            <div class="news-card-footer">
+              <div class="news-card-author">
+                <img src="images/Evans.png" alt="Doctor">
+                <span>Dr. Akua Mensah</span>
+              </div>
+              <a href="news-detail.html" class="read-more-link">Read More <i class="fa fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="news-card" data-category="policy">
+          <div class="news-card-image">
+            <span class="news-card-category">Policy</span>
+            <img src="images/news-image2.jpg" alt="NHIS Expansion">
+            <span class="news-card-date"><i class="fa fa-calendar"></i> Nov 05, 2024</span>
+          </div>
+          <div class="news-card-body">
+            <div class="news-card-meta">
+              <span><i class="fa fa-user"></i> Destiny Healthcare Team</span>
+              <span><i class="fa fa-eye"></i> 750 views</span>
+            </div>
+            <h3 class="news-card-title"><a href="news-detail.html">Expanded NHIS Coverage for Better Healthcare Access</a></h3>
+            <p class="news-card-excerpt">More services now covered under National Health Insurance Scheme for Ashanti Region patients.</p>
+            <div class="news-card-footer">
+              <div class="news-card-author">
+                <img src="images/Evans.png" alt="Doctor">
+                <span>Destiny Healthcare</span>
+              </div>
+              <a href="news-detail.html" class="read-more-link">Read More <i class="fa fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="news-card" data-category="health">
+          <div class="news-card-image">
+            <span class="news-card-category">Eye Care</span>
+            <img src="images/news-image3.jpg" alt="Eye Care Camp">
+            <span class="news-card-date"><i class="fa fa-calendar"></i> Oct 18, 2024</span>
+          </div>
+          <div class="news-card-body">
+            <div class="news-card-meta">
+              <span><i class="fa fa-user"></i> Dr. Yaw Osei</span>
+              <span><i class="fa fa-eye"></i> 1.1K views</span>
+            </div>
+            <h3 class="news-card-title"><a href="news-detail.html">Free Eye Care Camp Transforms Lives of 300+ Patients</a></h3>
+            <p class="news-card-excerpt">45 individuals received life-changing corrective surgeries during our community eye care initiative.</p>
+            <div class="news-card-footer">
+              <div class="news-card-author">
+                <img src="images/Evans.png" alt="Doctor">
+                <span>Dr. Yaw Osei</span>
+              </div>
+              <a href="news-detail.html" class="read-more-link">Read More <i class="fa fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- No Results Message -->
+      <div class="no-results" id="noResults" style="display: none;">
+        <i class="fa fa-search"></i>
+        <h4>No articles found</h4>
+        <p>Try adjusting your search or filter to find what you're looking for.</p>
+      </div>
+
+      <!-- Load More -->
+      <div class="load-more-container">
+        <button class="load-more-btn" id="loadMoreBtn">
+          Load More Articles <i class="fa fa-long-arrow-down"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER BANNER -->
+  <div class="container">
+    <div class="newsletter-banner wow fadeInUp" data-wow-delay="0.3s">
+      <div class="row">
+        <div class="col-md-6">
+          <h3><i class="fa fa-bell"></i> Stay Informed</h3>
+          <p>Subscribe to our newsletter for health tips, medical updates, and exclusive content delivered to your inbox.</p>
+        </div>
+        <div class="col-md-6">
+          <form class="newsletter-form-enhanced" onsubmit="return subscribeNewsletter(event)">
+            <input type="email" placeholder="Enter your email address" required aria-label="Email for newsletter">
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-3 col-sm-6">
+          <div class="footer-widget footer-about">
+            <span class="footer-logo">Destiny <span>Healthcare</span></span>
+            <p>Committed to delivering high-quality medical care with compassion, professionalism and integrity since
+              2022.</p>
+            <div class="footer-social-links">
+              <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i
+                  class="fa fa-facebook"></i></a>
+              <a href="#" aria-label="Twitter"><i class="fa fa-twitter"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fa fa-instagram"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fa fa-linkedin"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="footer-widget">
+            <h5 class="footer-widget-title">Quick Links</h5>
+            <ul class="footer-links">
+              <li><a href="index.html"><i class="fa fa-angle-right"></i> Home</a></li>
+              <li><a href="about.html"><i class="fa fa-angle-right"></i> About Us</a></li>
+              <li><a href="services.html"><i class="fa fa-angle-right"></i> Our Services</a></li>
+              <li><a href="doctors.html"><i class="fa fa-angle-right"></i> Our Doctors</a></li>
+              <li><a href="news.html"><i class="fa fa-angle-right"></i> News & Updates</a></li>
+              <li><a href="contact.html"><i class="fa fa-angle-right"></i> Contact Us</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="footer-widget">
+            <h5 class="footer-widget-title">Contact Info</h5>
+            <div class="footer-contact-item"><i class="fa fa-map-marker"></i>
+              <p>Ashanti Region, Ghana</p>
+            </div>
+            <div class="footer-contact-item"><i class="fa fa-phone"></i>
+              <div><a href="tel:+233548255554">0548255554</a><br><a href="tel:+233598261222">0598261222</a></div>
+            </div>
+            <div class="footer-contact-item"><i class="fa fa-envelope-o"></i><a
+                href="mailto:info@destinyhealthcare.com">info@destinyhealthcare.com</a></div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="footer-widget">
+            <h5 class="footer-widget-title">Opening Hours</h5>
+            <ul class="footer-hours">
+              <li>Monday – Friday <span>08:00 – 19:30</span></li>
+              <li>Saturday <span>08:00 – 19:30</span></li>
+              <li>Sunday <span>Closed</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6">
+            <p>&copy; 2025 Destiny Healthcare Center. All Rights Reserved.</p>
+          </div>
+          <div class="col-md-6">
+            <div class="footer-bottom-links">
+              <a href="#">Privacy Policy</a>
+              <a href="#">Terms of Service</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <a href="#" class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa fa-angle-up"></i></a>
+
+  <!-- ===================== SCRIPTS ===================== -->
+  <script src="js/jquery.js"></script>
+  <script src="js/bootstrap.min.js"></script>
+  <script src="js/wow.min.js"></script>
+  <script src="js/owl.carousel.min.js"></script>
+  <script src="js/smoothscroll.js"></script>
+  <script src="js/custom.js"></script>
+  <script>
+    // News Page Interactivity
+    document.addEventListener('DOMContentLoaded', function() {
+      
+      // Filter functionality
+      const filterTabs = document.querySelectorAll('.filter-tab');
+      const newsCards = document.querySelectorAll('.news-card');
+      const noResults = document.getElementById('noResults');
+      
+      filterTabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+          // Update active tab
+          filterTabs.forEach(t => t.classList.remove('active'));
+          this.classList.add('active');
+          
+          const filter = this.dataset.filter;
+          let visibleCount = 0;
+          
+          newsCards.forEach(card => {
+            if (filter === 'all' || card.dataset.category === filter) {
+              card.classList.remove('hidden');
+              visibleCount++;
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+          
+          // Show/hide no results message
+          noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+        });
+      });
+      
+      // Search functionality
+      const searchInput = document.getElementById('newsSearch');
+      
+      searchInput.addEventListener('input', function() {
+        const searchTerm = this.value.toLowerCase().trim();
+        let visibleCount = 0;
+        
+        newsCards.forEach(card => {
+          const title = card.querySelector('.news-card-title').textContent.toLowerCase();
+          const excerpt = card.querySelector('.news-card-excerpt').textContent.toLowerCase();
+          const category = card.dataset.category.toLowerCase();
+          
+          if (title.includes(searchTerm) || excerpt.includes(searchTerm) || category.includes(searchTerm)) {
+            card.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+        
+        // Show/hide no results message
+        noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+        
+        // Reset filter tabs when searching
+        if (searchTerm) {
+          filterTabs.forEach(t => t.classList.remove('active'));
+          filterTabs[0].classList.add('active');
+        }
+      });
+      
+      // Load more functionality (simulated)
+      const loadMoreBtn = document.getElementById('loadMoreBtn');
+      loadMoreBtn.addEventListener('click', function() {
+        this.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Loading...';
+        
+        setTimeout(() => {
+          this.innerHTML = 'No more articles <i class="fa fa-check"></i>';
+          this.disabled = true;
+          this.style.background = '#ccc';
+        }, 1500);
+      });
+      
+      // Newsletter form
+      window.subscribeNewsletter = function(e) {
+        e.preventDefault();
+        const email = e.target.querySelector('input').value;
+        alert('Thank you for subscribing! You will receive health updates at: ' + email);
+        e.target.reset();
+        return false;
+      };
+    });
+  </script>
+</body>
+
+</html>
